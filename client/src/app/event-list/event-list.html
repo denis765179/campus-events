@@ -1,11 +1,12 @@
 <input
-  type="search"
-  placeholder="Search events…"
-  [value]="search()"
-  (input)="search.set($any($event.target).value)"
+type="search"
+placeholder="Search events…"
+[value]="search()"
+(input)="search.set($any($event.target).value)"
 />
 <p class="count">{{ visibleEvents().length }} of {{ events().length }} events</p>
 <P class = "count"> {{favourites().length}} {{favourites().length === 1? "favourite" : "favourites"}}</P>
+<app-event-summary [events]="visibleEvents()"></app-event-summary> 
 <label class = "sort">
   Sort by: 
   <select id = "sort" [value] = "sortBy()" (change) = "onSort($event)"> 
@@ -37,5 +38,5 @@
      [favourite]="favourites().includes(event.id)"
      (favouriteToggle)="toggleFavourite($event)"
      />
-  } 
+  }
 </div>

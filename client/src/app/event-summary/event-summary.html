@@ -1,1 +1,16 @@
-<p>event-summary works!</p>
+<p class="summary">
+  <span class="item">
+    <strong>{{ count() }}</strong> events
+  </span>
+  <span class="item">
+    Total capacity: <strong>{{ totalCapacity() }}</strong>
+  </span>
+  <span class="item">
+    Next event:
+    @if (nextTitle()) {
+      <strong>{{ nextTitle() }}</strong>
+    } @else {
+      <strong>none</strong>
+    }
+  </span>
+</p>
