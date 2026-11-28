@@ -61,10 +61,18 @@ export class EventList {
   ]);
 
   search = signal('');
-
+  sortBy = signal('title');
+  compTitle(a: CampusEvent, b: CampusEvent){
+    return a.title.localeCompare(b.title);
+  }
+  compDate(a: CampusEvent, b: CampusEvent){
+    return new Date(a.date).getTime() - new Date(b.date).getTime();
+  }
   visibleEvents = computed(() => {
     const q = this.search().toLowerCase();
-    return this.events().filter((e) => e.title.toLowerCase().includes(q));
+    const sort = this.sortBy();
+    const events = this.events().filter((e) => e.title.toLowerCase().includes(q));
+    return events.sort(sort === 'title' ? this.compTitle : this.compDate);
   });
 
   upcomingEvents = computed(() => {
@@ -83,5 +91,8 @@ export class EventList {
       ? list.filter(x => x !== id)
       : [...list, id]
   );
+  }
+  onSort(e: Event){
+    this.sortBy.set((e.target as HTMLSelectElement).value);
   }
 }

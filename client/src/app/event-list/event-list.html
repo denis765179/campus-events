@@ -6,6 +6,13 @@
 />
 <p class="count">{{ visibleEvents().length }} of {{ events().length }} events</p>
 <P class = "count"> {{favourites().length}} {{favourites().length === 1? "favourite" : "favourites"}}</P>
+<label class = "sort">
+  Sort by: 
+  <select id = "sort" [value] = "sortBy()" (change) = "onSort($event)"> 
+    <option value="title">Title</option>
+    <option value="date"> Date</option>
+  </select>
+</label>
 <!--Upcoming Events-->
 <header class = "division"> Upcoming Events: </header>
 <div class="grid">

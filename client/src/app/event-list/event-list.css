@@ -22,3 +22,7 @@ input {
   padding-top: 15px;
   padding-bottom: 15px;
 }
+.sort{
+  display: flex;
+  gap: 0.5rem;
+}
