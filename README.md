@@ -11,5 +11,5 @@ ng serve
 
 Inside of the campus-events/server/ folder:
 ```
-node hello.js
+ng serve
 ```
