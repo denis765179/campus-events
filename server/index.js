@@ -155,6 +155,10 @@ app.get('/api/stats', (req,res) => {
     res.json({n, totalCapacity, next});
   }
 })
-app.listen(3000, () => {
+app.listen(3000, (err) => {
+  if (err) {
+    console.error('Could not start server:', err.message);
+    process.exit(1);
+  }
   console.log('API running on http://localhost:3000');
 });
