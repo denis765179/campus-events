@@ -17,13 +17,13 @@ export class EventList {
   error = signal<string | null>(null);
   search = signal('');
 
-  visibleEvents = computed(() => {
-    const q = this.search().toLowerCase();
-    return this.events().filter((e) => e.title.toLowerCase().includes(q));
-  });
 
   constructor() {
-    this.api.getAll().subscribe({
+    this.load(this.search());
+  }
+
+  load(search: string){
+    this.api.getAll(search.toLocaleLowerCase()).subscribe({
       next: (events) => {
         this.events.set(events);
         this.loading.set(false);
@@ -34,4 +34,9 @@ export class EventList {
       },
     });
   }
+  onSearch(e: Event) {
+  const text = (e.target as HTMLInputElement).value;
+  this.search.set(text);
+  this.load(text);
+}
 }

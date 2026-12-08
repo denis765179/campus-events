@@ -2,7 +2,7 @@
   type="search"
   placeholder="Search events…"
   [value]="search()"
-  (input)="search.set($any($event.target).value)"
+  (input)="onSearch($event)"
 />
 
 @if (loading()) {
@@ -10,9 +10,9 @@
 } @else if (error()) {
   <p class="error">{{ error() }}</p>
 } @else {
-  <p class="count">{{ visibleEvents().length }} of {{ events().length }} events</p>
+  <p class="count">{{ events().length }} of {{ events().length }} events</p>
   <div class="grid">
-    @for (event of visibleEvents(); track event.id) {
+    @for (event of events(); track event.id) {
       <app-event-card [event]="event" />
     } @empty {
       <p>No events match your search.</p>
