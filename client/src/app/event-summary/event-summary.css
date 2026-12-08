@@ -18,3 +18,7 @@
 .item strong {
   color: #0d4c9b;
 }
+.item a {
+  color: #0d4c9b;
+  font-weight: 700;
+}

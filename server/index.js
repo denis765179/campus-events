@@ -152,7 +152,7 @@ app.get('/api/stats', (req,res) => {
     res.json({n, totalCapacity, nextEvent});
   }
   else{
-    res.json({n, totalCapacity, next});
+    res.json({n, totalCapacity, nextEvent: null});
   }
 })
 app.listen(3000, (err) => {

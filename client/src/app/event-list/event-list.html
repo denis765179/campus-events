@@ -4,7 +4,9 @@
   [value]="search()"
   (input)="onSearch($event)"
 />
-
+@if (stats(); as s) {
+  <app-event-summary [stats]="s" />
+}
 @if (loading()) {
   <p>Loading events…</p>
 } @else if (error()) {
