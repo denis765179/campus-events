@@ -20,7 +20,7 @@ export class EventDetail implements OnInit {
   ngOnInit() {
     this.api.getOne(Number(this.id())).subscribe({
       next: (event) => this.event.set(event),
-      error: () => this.error.set('This event does not exist.'),
+      error: () => this.error.set('Sorry, it looks like the event you searched for does not exist. Try searching in the event-list.'),
     });
   }
 }
