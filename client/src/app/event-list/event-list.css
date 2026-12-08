@@ -26,3 +26,6 @@ input {
   display: flex;
   gap: 0.5rem;
 }
+.error {
+  color: #b00020;
+}
